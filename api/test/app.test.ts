@@ -25,6 +25,15 @@ describe('GET /health', () => {
   });
 });
 
+describe('GET /docs', () => {
+  test('serve o Swagger UI', async () => {
+    const res = await fetch(`${api.baseUrl}/docs/`);
+
+    assert.equal(res.status, 200);
+    assert.match(await res.text(), /swagger-ui/);
+  });
+});
+
 describe('CORS', () => {
   async function allowedOrigin(origin: string) {
     const res = await fetch(`${api.baseUrl}/health`, { headers: { Origin: origin } });
