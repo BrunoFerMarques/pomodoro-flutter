@@ -1,6 +1,8 @@
 import cors from 'cors';
 import express, { type ErrorRequestHandler } from 'express';
+import swaggerUi from 'swagger-ui-express';
 
+import { openapi } from './openapi.js';
 import { signup } from './user/signup.js';
 
 // Ex.: CORS_ORIGIN=https://brunofermarques.github.io,https://outro.site
@@ -30,6 +32,8 @@ app.get('/health', (_req, res) => {
 });
 
 app.post('/users', signup);
+
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi));
 
 const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error.type === 'entity.parse.failed') {
